@@ -1,6 +1,8 @@
 import { Github, Mail, ExternalLink, Code2, Sparkles, GraduationCap } from 'lucide-react';
 import { projects } from '@/data/projects';
 import type { Project } from '@/data/projects';
+import Background from '@/components/Background';
+import Reveal from '@/components/Reveal';
 
 const skills = {
   primary: ['Python'],
@@ -67,19 +69,31 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-base">
-      <div className="mx-auto max-w-3xl px-6 sm:px-8">
+    <div className="relative min-h-screen bg-base">
+      <Background />
+      <div className="relative mx-auto max-w-3xl px-6 sm:px-8">
         {/* Intro */}
         <header className="flex flex-col justify-center py-24 sm:py-32">
-          <p className="mb-3 font-mono text-sm text-accent">Hi, I'm</p>
-          <h1 className="font-mono text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+          <p className="animate-rise-in mb-3 font-mono text-sm text-accent" style={{ animationDelay: '0ms' }}>
+            Hi, I'm
+          </p>
+          <h1
+            className="animate-rise-in font-mono text-4xl font-bold tracking-tight text-ink sm:text-5xl"
+            style={{ animationDelay: '120ms' }}
+          >
             caseytommo
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          <p
+            className="animate-rise-in mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
+            style={{ animationDelay: '240ms' }}
+          >
             UK developer at the start of my journey, studying GCSE Computer Science. I work mainly
             with Python, script with Lua, and am learning C# as my second main language.
           </p>
-          <div className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm text-accent">
+          <div
+            className="animate-rise-in mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm text-accent"
+            style={{ animationDelay: '360ms' }}
+          >
             <Sparkles className="h-4 w-4" />
             Studying GCSE Computer Science
           </div>
@@ -87,20 +101,26 @@ export default function App() {
 
         {/* Projects */}
         <section aria-label="Projects" className="py-12">
-          <SectionHeading icon={<Code2 className="h-4 w-4" />}>Projects</SectionHeading>
-          <p className="-mt-4 mb-8 text-sm text-slate-500">
-            These are example entries — they'll be replaced with real projects soon.
-          </p>
+          <Reveal>
+            <SectionHeading icon={<Code2 className="h-4 w-4" />}>Projects</SectionHeading>
+            <p className="-mt-4 mb-8 text-sm text-slate-500">
+              These are example entries — they'll be replaced with real projects soon.
+            </p>
+          </Reveal>
           <div className="grid gap-5 sm:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectCard key={project.title} project={project} />
+            {projects.map((project, i) => (
+              <Reveal key={project.title} delay={i * 120}>
+                <ProjectCard project={project} />
+              </Reveal>
             ))}
           </div>
         </section>
 
         {/* Skills */}
         <section aria-label="Skills" className="py-12">
-          <SectionHeading icon={<GraduationCap className="h-4 w-4" />}>Skills</SectionHeading>
+          <Reveal>
+            <SectionHeading icon={<GraduationCap className="h-4 w-4" />}>Skills</SectionHeading>
+          </Reveal>
           <div className="space-y-4">
             <div className="flex flex-col gap-1 rounded-xl border border-slate-700/60 bg-slate-800/40 p-5 sm:flex-row sm:items-center sm:gap-6">
               <span className="w-24 shrink-0 font-mono text-xs uppercase tracking-wider text-accent">
@@ -125,8 +145,11 @@ export default function App() {
 
         {/* Contact */}
         <section aria-label="Contact" className="py-12 pb-24">
-          <SectionHeading icon={<Mail className="h-4 w-4" />}>Contact</SectionHeading>
-          <div className="flex flex-wrap gap-4">
+          <Reveal>
+            <SectionHeading icon={<Mail className="h-4 w-4" />}>Contact</SectionHeading>
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="flex flex-wrap gap-4">
             <a
               href={GITHUB_URL}
               target="_blank"
@@ -143,7 +166,8 @@ export default function App() {
               <Mail className="h-5 w-5" />
               Email
             </a>
-          </div>
+            </div>
+          </Reveal>
         </section>
 
         <footer className="border-t border-slate-800 py-8 text-center text-xs text-slate-500">
