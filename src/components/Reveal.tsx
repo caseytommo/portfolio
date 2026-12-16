@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export default function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+export default function Reveal({
+  children,
+  delay = 0,
+  className = '',
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -23,7 +31,7 @@ export default function Reveal({ children, delay = 0 }: { children: ReactNode; d
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''}`}
+      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

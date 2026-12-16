@@ -4,12 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: '#0f172a',
-        ink: '#e2e8f0',
-        accent: '#4ade80',
+        base: 'rgb(var(--c-base) / <alpha-value>)',
+        surface: 'rgb(var(--c-surface) / <alpha-value>)',
+        ink: 'rgb(var(--c-ink) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        primary: 'rgb(var(--c-primary) / <alpha-value>)',
+        mint: 'rgb(var(--c-mint) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
     },

@@ -2,19 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --c-base: 11 17 13;
+  --c-surface: 18 27 22;
+  --c-ink: 226 239 232;
+  --c-muted: 142 163 152;
+  --c-primary: 34 197 94;
+  --c-mint: 134 239 172;
+  color-scheme: dark;
+}
+
+html.light {
+  --c-base: 245 249 246;
+  --c-surface: 255 255 255;
+  --c-ink: 16 30 23;
+  --c-muted: 86 104 95;
+  --c-primary: 21 156 81;
+  --c-mint: 22 131 68;
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   @apply bg-base text-ink antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+::selection {
+  background: rgb(var(--c-primary) / 0.3);
+}
+
+/* Glass cards */
+.glass {
+  @apply rounded-2xl border backdrop-blur-md;
+  background: rgb(var(--c-ink) / 0.04);
+  border-color: rgb(var(--c-primary) / 0.14);
+}
+
+html.light .glass {
+  background: rgb(255 255 255 / 0.7);
+  border-color: rgb(var(--c-primary) / 0.25);
+  box-shadow: 0 1px 3px rgb(11 17 13 / 0.06);
 }
 
 /* Animated background */
 .bg-grid {
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(var(--c-ink) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-ink) / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
@@ -32,7 +70,7 @@ body {
   height: 34rem;
   top: -10rem;
   left: -8rem;
-  background: rgba(74, 222, 128, 0.14);
+  background: rgb(var(--c-primary) / 0.13);
   animation: drift-a 22s ease-in-out infinite alternate;
 }
 
@@ -41,7 +79,7 @@ body {
   height: 28rem;
   top: 35%;
   right: -10rem;
-  background: rgba(16, 185, 129, 0.1);
+  background: rgb(var(--c-primary) / 0.09);
   animation: drift-b 26s ease-in-out infinite alternate;
 }
 
@@ -50,7 +88,7 @@ body {
   height: 24rem;
   bottom: -8rem;
   left: 30%;
-  background: rgba(74, 222, 128, 0.08);
+  background: rgb(var(--c-mint) / 0.07);
   animation: drift-c 30s ease-in-out infinite alternate;
 }
 
@@ -67,6 +105,23 @@ body {
 @keyframes drift-c {
   from { transform: translate(0, 0); opacity: 0.7; }
   to { transform: translate(4rem, -3rem); opacity: 1; }
+}
+
+/* Particles */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(var(--c-mint) / 0.5);
+  animation: particle-float linear infinite;
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-90vh) scale(0.4); opacity: 0; }
 }
 
 /* Entrance animations */
@@ -89,7 +144,9 @@ body {
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -97,10 +154,46 @@ body {
   transform: translateY(0);
 }
 
+/* Blinking cursor for typing effect */
+.typing-caret::after {
+  content: '|';
+  margin-left: 2px;
+  color: rgb(var(--c-primary));
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+/* Cursor glow */
+.cursor-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(var(--c-primary) / 0.07) 0%, transparent 65%);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .bg-orb-a,
   .bg-orb-b,
-  .bg-orb-c {
+  .bg-orb-c,
+  .particle,
+  .typing-caret::after {
     animation: none;
   }
   .animate-rise-in,
@@ -109,5 +202,8 @@ body {
     transform: none;
     animation: none;
     transition: none;
+  }
+  .cursor-glow {
+    display: none;
   }
 }
