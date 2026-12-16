@@ -62,7 +62,7 @@ export default function Projects() {
       </Reveal>
       <Reveal>
         <p className="-mt-6 mb-10 text-sm text-muted">
-          These are example entries — they'll be replaced with real projects as I build them.
+          These are example entries, to be replaced with real projects as I build them.
         </p>
       </Reveal>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

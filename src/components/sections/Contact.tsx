@@ -15,7 +15,7 @@ export default function Contact() {
         <div className="glass p-8 text-center sm:p-12">
           <p className="mx-auto max-w-md text-muted">
             Want to say hello, ask about a project, or connect? The easiest ways to reach me are
-            below — I'm always happy to chat about code.
+            below. I'm always happy to chat about code.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
@@ -36,7 +36,7 @@ export default function Contact() {
             </a>
           </div>
           <p className="mt-6 font-mono text-xs text-muted">
-            More social links coming soon — placeholders for now.
+            More social links coming soon (placeholders for now).
           </p>
         </div>
       </Reveal>

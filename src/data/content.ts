@@ -7,8 +7,6 @@ export interface Tech {
 export const techs: Tech[] = [
   { name: 'Python', level: 'Using', learning: false },
   { name: 'C#', level: 'Currently Learning', learning: true },
-  { name: 'HTML', level: 'Using', learning: false },
-  { name: 'CSS', level: 'Using', learning: false },
 ];
 
 export interface Milestone {
@@ -21,7 +19,7 @@ export const milestones: Milestone[] = [
   {
     date: 'Started',
     title: 'First lines of Python',
-    detail: 'Began learning programming fundamentals — variables, loops and functions.',
+    detail: 'Began learning programming fundamentals, including variables, loops and functions.',
   },
   {
     date: 'Now',
