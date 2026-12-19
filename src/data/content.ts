@@ -18,18 +18,24 @@ export interface Milestone {
 
 export const milestones: Milestone[] = [
   {
-    date: 'Started',
-    title: 'First lines of Python',
-    detail: 'Began learning programming fundamentals, including variables, loops and functions.',
+    date: '2020',
+    title: 'Started developing on Roblox',
+    detail: 'Began developing on Roblox, using Lua to code my own systems and games.',
   },
   {
-    date: 'Now',
-    title: 'GCSE Computer Science',
-    detail: 'Studying Computer Science at school and building small projects as I go.',
+    date: '2020 to 2023',
+    title: 'Learning Roblox development',
+    detail:
+      'Spent three years learning Roblox development with Lua, building things like car driving and lighting systems.',
   },
   {
-    date: 'Next',
+    date: '2023 to 2026',
+    title: 'Learning Python',
+    detail: 'Moved on to Python and spent this period building up my skills with it.',
+  },
+  {
+    date: '2026 to present',
     title: 'Learning C#',
-    detail: 'Working through C# as my second main language, one small project at a time.',
+    detail: 'Currently learning C# as my second main language, one small project at a time.',
   },
 ];
