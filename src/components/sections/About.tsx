@@ -37,7 +37,7 @@ export default function About() {
             </p>
             <p className="leading-relaxed text-muted">
               Right now I work mainly with <span className="text-ink">Python</span>, and I'm
-              learning <span className="text-ink">C#</span> as my second main language. I'm at the
+              learning <span className="text-ink">C#</span> as my secondary main language. I'm at the
               very start of my journey, so everything here is a work in progress. The projects I
               list are real things I'm building as I learn, not years of experience.
             </p>
