@@ -7,7 +7,7 @@
 - Premium emerald-green multi-section site: hero (typing effect + status indicator), About Me, Projects, Technologies, Development Journey timeline, Contact, plus a 404 page.
 - Static build, no backend; deploy-ready output.
 - Content lives in easily editable data lists (projects, milestones/skills) so real content can be swapped in later.
-- User has never used HTML & CSS — do not claim HTML/CSS skills anywhere (removed from Technologies and projects).
+- User has never used HTML & CSS — do not claim HTML/CSS skills anywhere.
 
 ## Brand personality & voice
 
@@ -25,15 +25,15 @@
 - Dark/light mode toggle persisted between visits; functional mobile navigation.
 - Fully responsive; reduced-motion respected in earlier work — carry pattern forward.
 - Hero: "Hey, I'm caseytommo." + "Aspiring Developer | Python & C#" + "View My Projects" / "Get In Touch" buttons + pulsing "Currently learning & building" status dot.
-- Technologies: Python (Using), C# (Currently Learning). HTML & CSS card removed.
 - Reusable components, `@/` imports, Lucide icons per `.bolt/prompt`.
 
 ## Decisions, constraints & rationale
 
 - No new UI/animation packages; all motion done in CSS — user's minimal-dependency preference.
-- Theme state managed in App with localStorage persistence; no router library — 404 kept as a simple standalone page (custom router deliberately avoided as over-engineered).
-- Two placeholder projects remain (Python terminal game, C# practice app); the HTML/CSS placeholder project was deleted. Code/Live Demo buttons render only when real URLs exist.
-- Journey timeline backed by an extendable milestone list.
+- Theme state managed in App with localStorage persistence; no router library — 404 kept as a simple standalone page.
+- Projects section now shows a real project (replacing all placeholders): a custom-built Roblox system with nightclub-style stage lighting and a basic car driving system, written in Lua. Card supports Code/Live Demo buttons when URLs are added later.
+- Technologies list: Python (Using), C# (Currently Learning), Lua (Know a bit). HTML & CSS intentionally excluded.
+- Journey timeline backed by an extendable milestone list (still placeholder milestones).
 - Real contact email wired into the contact section's email button; keep references only, never credentials. GitHub link present but unverified.
 - SectionHeading exported from section files; watch import style consistency (a named-export mismatch caused a build bug).
 - Em dashes replaced with plain punctuation across page text.
@@ -42,7 +42,9 @@
 
 - GitHub URL (`github.com/caseytommo`) still unconfirmed.
 - Social media links are placeholders pending user input.
-- Placeholder projects/milestones need replacing with real coursework/projects.
+- No GitHub repo or screenshots yet for the Roblox project; adding them would strengthen the card.
+- Journey timeline milestones still need replacing with real ones.
 - Visual balance (glow/particle intensity, accent usage) may need tuning after preview.
 - Light-mode contrast not yet user-validated.
 - Assumes single-page layout with anchored sections remains sufficient; 404 exists but app has no real routing.
+- Consider whether the hero tagline should mention Lua/Roblox work now that it's a listed skill.

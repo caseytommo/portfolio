@@ -7,6 +7,7 @@ export interface Tech {
 export const techs: Tech[] = [
   { name: 'Python', level: 'Using', learning: false },
   { name: 'C#', level: 'Currently Learning', learning: true },
+  { name: 'Lua', level: 'Know a bit', learning: false },
 ];
 
 export interface Milestone {
