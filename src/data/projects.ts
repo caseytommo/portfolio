@@ -9,9 +9,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Roblox Stage Lighting & Driving Systems",
+    title: "Roblox Car Driving System",
     summary:
-      "Custom-built Roblox systems written in Lua: a nightclub-style stage lighting setup and a basic car driving system, both built from scratch.",
+      "A basic car driving system built from scratch for Roblox, handling vehicle movement and controls.",
     tags: ["Lua", "Roblox", "Game Systems"],
+  },
+  {
+    title: "Roblox Car Lighting System",
+    summary:
+      "A custom lighting system for vehicles in Roblox, built with Lua to add working car lights.",
+    tags: ["Lua", "Roblox", "Lighting"],
   },
 ];
