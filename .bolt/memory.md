@@ -31,8 +31,8 @@
 
 - No new UI/animation packages; all motion done in CSS — user's minimal-dependency preference.
 - Theme state managed in App with localStorage persistence; no router library — 404 kept as a simple standalone page.
-- Projects section now shows a real project (replacing all placeholders): a custom-built Roblox system with nightclub-style stage lighting and a basic car driving system, written in Lua. Card supports Code/Live Demo buttons when URLs are added later.
-- Technologies list: Python (Using), C# (Currently Learning), Lua (Know a bit). HTML & CSS intentionally excluded.
+- Projects section shows a real project: a custom-built Roblox system with nightclub-style stage lighting and a basic car driving system, written in Lua. Card supports Code/Live Demo buttons when URLs are added later.
+- Technologies list: Python (Using), C# (Currently Learning), Lua (Secondary Language) — label updated from "Know a bit" per user request. HTML & CSS intentionally excluded.
 - Journey timeline backed by an extendable milestone list (still placeholder milestones).
 - Real contact email wired into the contact section's email button; keep references only, never credentials. GitHub link present but unverified.
 - SectionHeading exported from section files; watch import style consistency (a named-export mismatch caused a build bug).
