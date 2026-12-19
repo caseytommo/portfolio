@@ -8,17 +8,26 @@ export default function Journey() {
       <Reveal>
         <SectionHeading kicker="Progress" title="Development Journey" />
       </Reveal>
-      <div className="relative ml-3 border-l-2 border-primary/20 pl-8">
+      <div>
         {milestones.map((m, i) => (
           <Reveal key={m.title} delay={i * 120}>
-            <div className="relative pb-10 last:pb-0">
-              <span className="absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center">
-                <span className="absolute h-5 w-5 rounded-full bg-primary/20" />
-                <span className="relative h-2.5 w-2.5 rounded-full bg-primary" />
-              </span>
-              <p className="font-mono text-xs uppercase tracking-wider text-primary">{m.date}</p>
-              <h3 className="mt-1 font-semibold text-ink">{m.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{m.detail}</p>
+            <div className="relative flex gap-6 pb-10 last:pb-0 sm:gap-10">
+              <p className="w-24 shrink-0 pt-0.5 text-right font-mono text-xs uppercase tracking-wider text-primary sm:w-32 sm:text-sm">
+                {m.date}
+              </p>
+              <div className="relative flex flex-col items-center">
+                {i < milestones.length - 1 && (
+                  <span className="absolute top-4 bottom-0 w-px bg-primary/20" />
+                )}
+                <span className="relative z-10 mt-1 flex h-4 w-4 shrink-0 items-center justify-center">
+                  <span className="absolute h-4 w-4 rounded-full bg-primary/20" />
+                  <span className="relative h-2 w-2 rounded-full bg-primary" />
+                </span>
+              </div>
+              <div className="pt-0">
+                <h3 className="font-semibold text-ink">{m.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{m.detail}</p>
+              </div>
             </div>
           </Reveal>
         ))}
