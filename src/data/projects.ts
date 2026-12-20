@@ -20,4 +20,10 @@ export const projects: Project[] = [
       "A custom lighting system for vehicles in Roblox, built with Lua to add working car lights.",
     tags: ["Lua", "Roblox", "Lighting"],
   },
+  {
+    title: "Furniture Models for Zweird (Strict Dad Roblox Game)",
+    summary:
+      "Created furniture models for 'Zweird', a strict dad inspired Roblox game, handling the 3D asset side of the project.",
+    tags: ["Roblox", "3D Modelling", "Game Assets"],
+  },
 ];

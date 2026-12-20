@@ -36,7 +36,7 @@ export default function Contact() {
             </a>
           </div>
           <p className="mt-6 font-mono text-xs text-muted">
-            More social links coming soon (placeholders for now).
+            caseytommo · UK · Currently learning &amp; building
           </p>
         </div>
       </Reveal>
